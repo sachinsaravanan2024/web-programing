@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Booking Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        .form-box {
+            width: 400px;
+            margin: 60px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 2px 2px 12px gray;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>Hotel Booking Form</h2>
+
+    <form onsubmit="return validateBooking()">
+        Guest Name: <br>
+        <input type="text" id="guest"><br><br>
+
+        Contact Number: <br>
+        <input type="text" id="contact"><br><br>
+
+        Room Type: <br>
+        <input type="radio" name="room" value="Single"> Single
+        <input type="radio" name="room" value="Double"> Double
+        <input type="radio" name="room" value="Suite"> Suite <br><br>
+
+        Additional Services: <br>
+        <input type="checkbox" name="service" value="Breakfast"> Breakfast
+        <input type="checkbox" name="service" value="Pickup"> Airport Pickup
+        <input type="checkbox" name="service" value="WiFi"> Wi-Fi <br><br>
+
+        <input type="checkbox" id="terms">
+        I agree to Terms and Conditions <br><br>
+
+        <button type="submit">Book Now</button>
+    </form>
+</div>
+
+<script>
+    function validateBooking() {
+        var guest = document.getElementById("guest").value;
+        var contact = document.getElementById("contact").value;
+
+        var room = document.getElementsByName("room");
+        var service = document.getElementsByName("service");
+
+        var terms = document.getElementById("terms").checked;
+
+        if (guest == "" || contact == "") {
+            alert("Guest Name and Contact Number are required!");
+            return false;
+        }
+
+        var roomSelected = false;
+        for (var i = 0; i < room.length; i++) {
+            if (room[i].checked) {
+                roomSelected = true;
+            }
+        }
+
+        if (!roomSelected) {
+            alert("Please select a Room Type!");
+            return false;
+        }
+
+        var serviceSelected = false;
+        for (var j = 0; j < service.length; j++) {
+            if (service[j].checked) {
+                serviceSelected = true;
+            }
+        }
+
+        if (!serviceSelected) {
+            alert("Please choose at least one Additional Service!");
+            return false;
+        }
+
+        if (!terms) {
+            alert("You must accept the Terms and Conditions!");
+            return false;
+        }
+
+        alert("Booking Successful!");
+        return true;
+    }
+</script>
+
+</body>
+</html>
